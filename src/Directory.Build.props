@@ -12,6 +12,12 @@
 
     <LidarrRootDir>$(MSBuildThisFileDirectory)..\</LidarrRootDir>
 
+    <!-- SolutionDir is only set by MSBuild when building through Lidarr.sln. Building or running
+         a single .csproj directly leaves it undefined, which silently drops the stylecop.json
+         AdditionalFiles reference below and causes StyleCop to fall back to defaults that conflict
+         with this codebase's using-directive placement. -->
+    <SolutionDir Condition="'$(SolutionDir)' == '' OR '$(SolutionDir)' == '*Undefined*'">$(MSBuildThisFileDirectory)</SolutionDir>
+
     <!-- Specifies the type of output -->
     <LidarrOutputType>Library</LidarrOutputType>
     <LidarrOutputType Condition="$(MSBuildProjectName.Contains('.Test'))">Test</LidarrOutputType>
