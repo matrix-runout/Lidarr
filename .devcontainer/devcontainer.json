@@ -2,18 +2,31 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/dotnet
 {
   "name": "Lidarr",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:8.0",
   "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "8.0.421"
+    },
     "ghcr.io/devcontainers/features/node:1": {
       "nodeGypDependencies": true,
       "version": "20",
       "nvmVersion": "latest"
     }
   },
-  "forwardPorts": [8686],
+  "forwardPorts": [8686, 35729],
+  "portsAttributes": {
+    "8686": {
+      "label": "Lidarr"
+    },
+    "35729": {
+      "label": "Frontend LiveReload",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "corepack enable && yarn install",
   "customizations": {
     "vscode": {
-      "extensions": ["esbenp.prettier-vscode"]
+      "extensions": ["esbenp.prettier-vscode", "ms-dotnettools.csdevkit"]
     }
   }
 }
